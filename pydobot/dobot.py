@@ -224,7 +224,10 @@ class Dobot:
         msg.id = CommunicationProtocolIDs.SET_PTP_CMD
         msg.ctrl = ControlValues.THREE
         msg.params = bytearray([])
-        msg.params.extend(bytearray([mode.value]))
+        if mode == 4:
+            msg.params.extend(bytearray([mode]))
+        else:
+            msg.params.extend(bytearray([mode.value]))
         msg.params.extend(bytearray(struct.pack('f', x)))
         msg.params.extend(bytearray(struct.pack('f', y)))
         msg.params.extend(bytearray(struct.pack('f', z)))
