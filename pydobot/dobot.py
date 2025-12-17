@@ -74,20 +74,25 @@ class Dobot:
         return response
 
     def _read_message(self):
-        time.sleep(0.1)
-        b = self.ser.read_all()
-        if len(b) > 0:
-            msg = Message(b)
-            if self.verbose:
-                print('pydobot: <<', msg)
-            return msg
-        return
+        # Retry loop to allow time for the device to respond
+        for _ in range(50):
+            time.sleep(0.1)
+            b = self.ser.read_all()
+            if len(b) > 0:
+                msg = Message(b)
+                if self.verbose:
+                    print('pydobot: <<', msg)
+                return msg
+        return None
 
     def _send_command(self, msg, wait=False):
         self.lock.acquire()
         self._send_message(msg)
         response = self._read_message()
         self.lock.release()
+
+        if response is None:
+            raise Exception("CommError: No response from Dobot")
 
         if not wait:
             return response
