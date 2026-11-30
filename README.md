@@ -69,3 +69,23 @@ Methods
     * **enable**: _bool_ enables/disables gripper
 * **.wait(ms)** adds a waiting period to the internal queue of messages
     * **ms**: _int_ number of milliseconds to wait
+
+`move_to` still defaults to `wait=False` and linear `MOVL_XYZ`.
+`verbose=True` prints `pydobot:` lines for open, `>>`, `<<`, wait progress, pose, and close.
+The reader syncs on the `0xAA 0xAA` frame instead of `read_all()`.
+
+Added calls on the same `Dobot`:
+
+* **.get_pose()** returns a `Pose` of `Position` and `Joints`
+* **.home()**, **.set_home(x, y, z, r=0)**, **.move_rel(...)**, **.go_arc(...)**
+* **.jog_x(v)**, **.jog_y(v)**, **.jog_z(v)**, **.jog_r(v)**
+* **.get_alarms()**, **.clear_alarms()**
+* **.set_io(address, state)** for addresses 1 to 22
+* **.get_eio(address)**, **.set_eio(address, level)**
+* **.conveyor_belt(speed, direction=1, interface=0)**
+* **.conveyor_belt_distance(speed_mm_per_sec, distance_mm, direction=1, interface=0)** raises if speed is above 100
+* **.set_color(...)**, **.get_color(...)**, **.set_ir(...)**, **.get_ir(...)**
+* **.laze(power=0, enable=False)**, **.engrave(image, pixel_size, ...)**
+* **Dobot(port=None, verbose=False)** can omit `port` and scan USB vendor ids 4292 and 6790
+
+`PTPMode` in `pydobot.dobot` matches `MODE_PTP`. The enum in `pydobot.enums` is unchanged.
